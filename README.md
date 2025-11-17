@@ -26,6 +26,19 @@ This project is an interactive web application built with Streamlit that demonst
 #### AI USAGE
 "I used a generative AI (Google's Gemini) to assist in building this project. I provided the AI with the project requirements, assignment PDF, and data files. It helped me structure the project by suggesting a clean file organization (separating backend logic in src/ from the Streamlit app.py). It generated the backend Python code for the data preprocessing, Apriori, and Eclat algorithms from scratch. It also wrote the complete Streamlit UI code, which I then debugged with its help to fix import errors and other issues. The AI acted as a pair programmer, generating the core logic which I then tested, integrated, and refined."
 
+#### Performance Results
+
+Tested on provided dataset (89 valid transactions after cleaning):
+
+| Algorithm | Runtime (ms) | Rules Generated |
+|-----------|--------------|-----------------|
+| Apriori   | 126.53       | 57002           |
+| Eclat     | 65.41        | 57002           |
+
+**Parameters**: [min\_support = 0.05, min\_confidence = 0.2 --]
+
+**Analysis**: As shown in the results, **Eclat (65.41 ms)** was significantly faster (approximately 2x) than **Apriori (126.53 ms)**, even when generating a large number of rules. This is the expected outcome, as Eclat's vertical data format and direct TID-set intersections avoid the computationally expensive candidate generation and repeated database scanning steps required by Apriori. The fact that both implementations correctly generated the exact same number of rules (57,002) serves as a strong validation of their correctness.
+
 ##### Setup
 ```bash
 # Clone or extract project
