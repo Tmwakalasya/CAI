@@ -23,6 +23,9 @@ This project is an interactive web application built with Streamlit that demonst
 - Python 3.8+
 - pip (Python package installer)
 
+#### AI USAGE
+"I used a generative AI (Google's Gemini) to assist in building this project. I provided the AI with the project requirements, assignment PDF, and data files. It helped me structure the project by suggesting a clean file organization (separating backend logic in src/ from the Streamlit app.py). It generated the backend Python code for the data preprocessing, Apriori, and Eclat algorithms from scratch. It also wrote the complete Streamlit UI code, which I then debugged with its help to fix import errors and other issues. The AI acted as a pair programmer, generating the core logic which I then tested, integrated, and refined."
+
 ##### Setup
 ```bash
 # Clone or extract project
@@ -33,3 +36,5 @@ pip install -r requirements.txt
 
 # Run the Streamlit application
 streamlit run app.py
+
+
